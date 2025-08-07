@@ -1,3 +1,5 @@
+可灵爱ai非官方sdk，大部分接口借助AI实现，只完成了基本测试。
+
 初始化客户端       
 
         KlingClient klingClient = new KlingClient("ak", "sk");
@@ -51,4 +53,4 @@
         KLingResponse<MultiImage2VideoData> kLingResponse = klingClient.multiImage2video(request);
         log.info("kLingResponse:{}", kLingResponse);
 
-还有视频延长、对口型、视频特效等未实现 懒得写了 ，基本每种功能酒各接口，api 比较规整 也简单。有需要的自己继续开发吧
+还有视频延长、对口型、视频特效等未实现 懒得写了 ，基本每种功能就3个接口，api 比较规整 也简单。有需要的自己继续开发吧
