@@ -1,0 +1,40 @@
+初始化客户端       
+
+        KlingClient klingClient = new KlingClient("ak", "sk");
+
+创建文生视频任务
+
+        Text2VideoRequest text2VideoRequest =new Text2VideoRequest();
+        text2VideoRequest.setPrompt("一个boy在看电影");
+        KLingResponse<Text2VideoData> kLingResponse = klingClient.text2video(text2VideoRequest);
+        log.info("=={}",kLingResponse);
+查询指定的任务
+
+        Text2VideoGetRequest getRequest = new Text2VideoGetRequest();
+        getRequest.setTask_id("kling-v1");
+        getRequest.setExternal_task_id("00000");
+        KLingResponse<Text2VideoGetData> kLingResponse = klingClient.text2videoGet(getRequest);
+        log.info("=={}",kLingResponse);
+查询任务列表
+
+        KLingResponse<List<Text2VideoGetData>> kLingResponse = klingClient.text2videoGetPage(1,10);
+        log.info("=={}",kLingResponse);
+
+创建图片生视频任务
+
+        Image2VideoRequest image2VideoRequest =new Image2VideoRequest();
+        image2VideoRequest.setImage("https://h2.inkwai.com/bs2/upload-ylab-stunt/se/ai_portal_queue_mmu_image_upscale_aiweb/3214b798-e1b4-4b00-b7af-72b5b0417420_raw_image_0.jpg");
+        KLingResponse<Image2VideoData> kLingResponse = klingClient.image2video(image2VideoRequest);
+        log.info("=={}",kLingResponse);
+
+查询图片生视频任务
+
+        Image2VideoGetRequest image2VideoGetRequest =new Image2VideoGetRequest();
+        image2VideoGetRequest.setTask_id("kling-v1");
+        KLingResponse<Image2VideoData> text2VideoGetDataKLingResponse = klingClient.image2videoGet(image2VideoGetRequest);
+        log.info("=={}",text2VideoGetDataKLingResponse);
+
+查询图片生视频任务列表
+
+        KLingResponse<List<Text2VideoGetData>> kLingResponse = klingClient.image2videoGetPage(1, 11);
+        log.info("=={}",kLingResponse);
