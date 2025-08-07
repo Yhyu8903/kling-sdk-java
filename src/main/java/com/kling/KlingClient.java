@@ -9,10 +9,7 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.kling.http.*;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 
 /**
@@ -126,7 +123,7 @@ public class KlingClient {
 
         KLingResponse<Image2VideoData> klingResponse = JSON.parseObject(resp.body(), new com.alibaba.fastjson2.TypeReference<KLingResponse<Image2VideoData>>(){});
 
-        // 实现API调用逻辑
+        // 实现API调用逻辑_
         return klingResponse;
     }
 
@@ -145,33 +142,64 @@ public class KlingClient {
         // 实现API调用逻辑
         return klingResponse;
     }
+    /**
+     * 多图参考生视频-创建任务 https://app.klingai.com/cn/dev/document-api/apiReference/model/multiImageToVideo
+     */
+    public KLingResponse<MultiImage2VideoData> multiImage2video(MultiImage2VideoRequest request)  {
+        HttpResponse resp = HttpRequest.post(endpoint + "/v1/videos/multi-image2video")
+                .header("Authorization", String.format("Bearer %s",encodeJwtToken()))
+                .header("Content-Type", " application/json; charset=utf-8")
+                .body(JSON.toJSONString(request))
+                .execute();
+
+        KLingResponse<MultiImage2VideoData> klingResponse = JSON.parseObject(resp.body(), new com.alibaba.fastjson2.TypeReference<KLingResponse<MultiImage2VideoData>>(){});
+
+        // 实现API调用逻辑
+        return klingResponse;
+    }
+    /**
+     * 多图参考生视频-查询任务（单个） https://app.klingai.com/cn/dev/document-api/apiReference/model/multiImageToVideo
+     */
+    public KLingResponse<MultiImage2VideoData> multiImage2videoGet(MultiImage2VideoGetRequest getRequest)  {
+
+        HttpResponse resp = HttpRequest.get(endpoint + String.format("/v1/videos/multi-image2video/%s", StrUtil.isNotEmpty(getRequest.getTask_id())?getRequest.getTask_id():getRequest.getExternal_task_id()))
+                .header("Authorization", String.format("Bearer %s",encodeJwtToken()))
+                .header("Content-Type", " application/json; charset=utf-8")
+                .body(JSON.toJSONString(getRequest))
+                .execute();
+
+        KLingResponse<MultiImage2VideoData> klingResponse = JSON.parseObject(resp.body(), new com.alibaba.fastjson2.TypeReference<KLingResponse<MultiImage2VideoData>>(){});
+
+        // 实现API调用逻辑
+        return klingResponse;
+    }
+
+    /**
+     * 多图参考生视频-查询任务（列表） https://app.klingai.com/cn/dev/document-api/apiReference/model/multiImageToVideo
+     */
+    public KLingResponse<List<MultiImage2VideoGetData>> multiImage2videoGetPage(Integer pageNum, Integer pageSize)  {
+
+        HttpResponse resp = HttpRequest.get(endpoint + String.format("/v1/videos/text2video?pageNum=%s&pageSize=%s",pageNum,pageSize))
+                .header("Authorization", String.format("Bearer %s",encodeJwtToken()))
+                .header("Content-Type", " application/json; charset=utf-8")
+                .execute();
+
+        KLingResponse<List<MultiImage2VideoGetData>> klingResponse = JSON.parseObject(resp.body(), new com.alibaba.fastjson2.TypeReference<KLingResponse<List<MultiImage2VideoGetData>>>(){});
+
+        // 实现API调用逻辑
+        return klingResponse;
+    }
+
+
     public static void main(String[] args) {
-//        KlingClient klingClient = new KlingClient("ak", "sk");
-//        Text2VideoRequest text2VideoRequest =new Text2VideoRequest();
-//        text2VideoRequest.setPrompt("一个boy在看电影");
-//        KLingResponse<Text2VideoData> kLingResponse = klingClient.text2video(text2VideoRequest);
-//        log.info("=={}",kLingResponse);
-//
-//        Text2VideoGetRequest getRequest = new Text2VideoGetRequest();
-//        getRequest.setTask_id("kling-v1");
-//        getRequest.setExternal_task_id("00000");
-//        KLingResponse<Text2VideoGetData> kLingResponse = klingClient.text2videoGet(getRequest);
-//        log.info("=={}",kLingResponse);
-//
-//        KLingResponse<List<Text2VideoGetData>> kLingResponse = klingClient.text2videoGetPage(1,10);
-//        log.info("=={}",kLingResponse);
-//
-//        Image2VideoRequest image2VideoRequest =new Image2VideoRequest();
-//        image2VideoRequest.setImage("https://h2.inkwai.com/bs2/upload-ylab-stunt/se/ai_portal_queue_mmu_image_upscale_aiweb/3214b798-e1b4-4b00-b7af-72b5b0417420_raw_image_0.jpg");
-//        KLingResponse<Image2VideoData> kLingResponse = klingClient.image2video(image2VideoRequest);
-//        log.info("=={}",kLingResponse);
-//
-//        Image2VideoGetRequest image2VideoGetRequest =new Image2VideoGetRequest();
-//        image2VideoGetRequest.setTask_id("kling-v1");
-//        KLingResponse<Image2VideoData> text2VideoGetDataKLingResponse = klingClient.image2videoGet(image2VideoGetRequest);
-//        log.info("=={}",text2VideoGetDataKLingResponse);
-//
-//        KLingResponse<List<Text2VideoGetData>> kLingResponse = klingClient.image2videoGetPage(1, 11);
-//        log.info("=={}",kLingResponse);
+        String ak = "AdaHEHgbMnJRgHBfaQKEyLafLGypB8La" ;
+        String sk = "MeLgbgkMe8nf4G88MbeTDBmNKLgnGbtP";
+        KlingClient klingClient = new KlingClient(ak, sk);
+
+        MultiImage2VideoGetRequest multiImage2VideoGetRequest = new MultiImage2VideoGetRequest();
+        KLingResponse<List<MultiImage2VideoGetData>> kLingResponse = klingClient.multiImage2videoGetPage(1,11);
+        log.info("{}", kLingResponse);
+
+
     }
 }

@@ -38,3 +38,17 @@
 
         KLingResponse<List<Text2VideoGetData>> kLingResponse = klingClient.image2videoGetPage(1, 11);
         log.info("=={}",kLingResponse);
+
+创建多图片生视频任务
+
+        MultiImage2VideoRequest request = new MultiImage2VideoRequest();
+        List<MultiImage2VideoRequest.ImageList> imageList = new ArrayList<>();
+        MultiImage2VideoRequest.ImageList imageList1=new MultiImage2VideoRequest.ImageList();
+        imageList1.setImage("https://kling-public.oss-cn-hangzhou.aliyuncs.com/kling-public/demo/image/image1.png");
+        imageList.add(imageList1);
+        request.setImage_list(imageList);
+        request.setPrompt("A man is playing a game");
+        KLingResponse<MultiImage2VideoData> kLingResponse = klingClient.multiImage2video(request);
+        log.info("kLingResponse:{}", kLingResponse);
+
+还有视频延长、对口型、视频特效等未实现 懒得写了 ，基本每种功能酒各接口，api 比较规整 也简单。有需要的自己继续开发吧
